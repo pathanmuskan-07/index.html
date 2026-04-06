@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Concept Explorer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 { color: #38bdf8; }
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .card:hover {
+            background: #334155;
+        }
+        .box {
+            margin-top: 30px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            background: #38bdf8;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🤖 AI Concept Explorer</h1>
+<p>By AIML Student | Exploring AI Concepts</p>
+
+<h2>📘 Learn Concepts</h2>
+
+<div class="card" onclick="show('ml')">Machine Learning</div>
+<div class="card" onclick="show('dl')">Deep Learning</div>
+<div class="card" onclick="show('nn')">Neural Networks</div>
+
+<p id="output"></p>
+
+<div class="box">
+    <h2>📊 Student Score Predictor</h2>
+    <input type="number" id="hours" placeholder="Study Hours">
+    <button onclick="predict()">Predict</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function show(topic) {
+    let text = {
+        ml: "Machine Learning allows systems to learn from data.",
+        dl: "Deep Learning uses multi-layer neural networks.",
+        nn: "Neural Networks are inspired by the human brain."
+    };
+    document.getElementById("output").innerText = text[topic];
+}
+
+function predict() {
+    let h = document.getElementById("hours").value;
+    if(h === "") {
+        document.getElementById("result").innerText = "Enter study hours!";
+        return;
+    }
+    let score = h * 10;
+    document.getElementById("result").innerText =
+        "Predicted Score: " + score + "%";
+}
+</script>
+
+</body>
+</html>
